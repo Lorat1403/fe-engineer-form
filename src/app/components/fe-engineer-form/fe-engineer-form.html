@@ -1,0 +1,127 @@
+<div class="main-container">
+  <form [formGroup]="engineerForm" (ngSubmit)="onSubmit()">
+    <mat-card>
+      <mat-card-header>
+        <mat-card-title>Frontend Engineer Form</mat-card-title>
+      </mat-card-header>
+      <mat-card-content>
+        <mat-form-field appearance="fill">
+          <mat-label>First Name</mat-label>
+          <input matInput formControlName="firstName" required />
+          @if (engineerForm.get('firstName')?.invalid &&
+          engineerForm.get('firstName')?.touched) {
+          <mat-error> First Name is required. </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Last Name</mat-label>
+          <input matInput formControlName="lastName" required />
+          @if (engineerForm.get('lastName')?.invalid &&
+          engineerForm.get('lastName')?.touched) {
+          <mat-error> Last Name is required. </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Date of Birth</mat-label>
+          <input
+            matInput
+            [matDatepicker]="picker"
+            formControlName="dateOfBirth"
+            required
+          />
+          <mat-datepicker-toggle
+            matSuffix
+            [for]="picker"
+          ></mat-datepicker-toggle>
+          <mat-datepicker #picker></mat-datepicker>
+          @if (engineerForm.get('dateOfBirth')?.invalid &&
+          engineerForm.get('dateOfBirth')?.touched) {
+          <mat-error> Date of Birth is required. </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>FE Technology</mat-label>
+          <mat-select formControlName="feTechnology" required>
+            <mat-option value="angular">Angular</mat-option>
+            <mat-option value="react">React</mat-option>
+            <mat-option value="vue">Vue</mat-option>
+          </mat-select>
+          @if (engineerForm.get('feTechnology')?.invalid &&
+          engineerForm.get('feTechnology')?.touched) {
+          <mat-error> FE Technology is required. </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>FE Technology Version</mat-label>
+          <mat-select formControlName="feTechnologyVersion" required>
+            @for( version of selectedFeVersions; track version){
+            <mat-option value="version">{{ version }} </mat-option>}
+          </mat-select>
+          @if (engineerForm.get('feTechnologyVersion')?.invalid &&
+          engineerForm.get('feTechnologyVersion')?.touched) {
+          <mat-error> FE Technology Version is required. </mat-error>
+          }
+        </mat-form-field>
+
+        <mat-form-field appearance="fill">
+          <mat-label>Email</mat-label>
+          <input matInput formControlName="email" required />
+          @if (engineerForm.get('email')?.invalid &&
+          engineerForm.get('email')?.touched) {
+          <mat-error> Please enter a valid email address. </mat-error>
+          } @if
+          (engineerForm.get('email')?.hasError('email')&&engineerForm.get('email')?.touched)
+          {
+          <mat-error> Email is required. </mat-error>
+          }
+          @if(engineerForm.get('email')?.hasError('emailExists')&&engineerForm.get('email')?.touched){
+          <mat-error> This email already exists. </mat-error>
+          }
+        </mat-form-field>
+
+        <div class="hobbies-container" formArrayName="hobbies">
+          <h3>Hobbies</h3>
+          <button
+            mat-raised-button
+            type="button"
+            color="primary"
+            (click)="addHobby()"
+          >
+            Add Hobby
+          </button>
+          @if(hobbies.invalid && hobbies.touched){
+          <mat-error> At least one hobby is required. </mat-error>
+          } @for (hobby of hobbies.controls; track hobby; let i = $index){
+          <div [formGroupName]="i" class="hobby-group">
+            <mat-form-field appearance="fill">
+              <mat-label>Hobby Name</mat-label>
+              <input matInput formControlName="name" required />
+            </mat-form-field>
+            <mat-form-field appearance="fill">
+              <mat-label>Duration</mat-label>
+              <input matInput formControlName="duration" required />
+            </mat-form-field>
+            <button mat-icon-button color="warn" (click)="removeHobby(i)">
+              <mat-icon>delete</mat-icon>
+            </button>
+          </div>
+          }
+        </div>
+      </mat-card-content>
+      <mat-card-actions>
+        <button
+          mat-raised-button
+          color="accent"
+          type="submit"
+          [disabled]="engineerForm.invalid"
+        >
+          Submit
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </form>
+</div>
